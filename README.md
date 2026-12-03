@@ -74,12 +74,6 @@ python -m src.ingest.run_all
 
 ---
 
-## Resume Bullet Numbers
-
-> Built an agentic RAG system over **74** arXiv papers on efficient fine-tuning with section-aware chunking, hybrid BM25 + dense retrieval, cross-encoder reranking, and LangGraph tool routing; improved retrieval Precision@5 from **47.2%** to **88.0%** and faithfulness from **0.745** to **0.960** on a 25-question hand-built eval set (RAGAS); cut inference latency **48.6%** (`1.48s` → `0.76s`, profile; run Colab T4 notebook for live GPU benchmark) via QLoRA-tuned query rewriter and INT4 quantization.
-
----
-
 ## Project Structure
 
 ```
