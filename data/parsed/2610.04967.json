@@ -1,0 +1,49 @@
+{
+  "arxiv_id": "2610.04967",
+  "title": "One Token Can Be Enough: Bridging Prompting and Activation Steering with Prefix Steering",
+  "published": "2026-10-04",
+  "sections": [
+    {
+      "name": "Xudong Zhu Zhihui Zhu",
+      "text": "The Ohio State University",
+      "page_start": 1
+    },
+    {
+      "name": "Abstract",
+      "text": "Prompting guides language model behavior through the initial context, whereas activation steering often intervenes throughout generation. A natural question is whether steering can produce effects on subsequent computation similar to those of prompting. Under fixed-state attention assumptions, we establish sufficient conditions for single- and multi-token steering to match prompt-induced attention-head outputs, and characterize how changes in input rep- resentations affect this match and its approximation error. This attention-level connection leads us to ask whether, at the behavioral level, steering can also guide subsequent generation through a brief initial intervention. We study Prefix Steering, which applies existing steering directions and operators over a short span starting at the final prompt token, with no further direct intervention afterward. We examine how intervention duration and strength jointly shape the control-capability trade-off. Across four models and five tasks, intervention over a short span, even a single token, often retains much of full steering's behavioral control while better preserving general capabilities, offering a trade-off competitive with, and in some settings better than, prompting and alternative steering-strength policies. Prefix Steering also remains effective on final-answer formatting tasks after reasoning, suggesting that a brief initial intervention can influence behavior expressed well after steering ends. These findings challenge the common practice of steering every generated token and motivate a more dynamical view of activation steering, in which a brief intervention can alter the trajectory of subsequent generation without continued intervention.",
+      "page_start": 1
+    },
+    {
+      "name": "arXiv:2610.04967v1  [cs.LG]  4 Oct 2026",
+      "text": "p",
+      "page_start": 1
+    },
+    {
+      "name": "INPUT GENERATION Prompting Add control text",
+      "text": "When can steering match prompting? 1 \\ r = r ( h ) : o steer ( h ) = o prompt ( h ) 2 W Q ( h ′ − h ) ∈U ⊥ ⇒ o steer ( h ′ ) = o prompt ( h ′ ) More tokens can reduce dim (U ⊥ ) .\ny 1 y T\nBehavioral Control (%)",
+      "page_start": 1
+    },
+    {
+      "name": "1 token 5 15",
+      "text": "Evaluate\nt n\n80 Full Steering\nPrompting\n60\n40",
+      "page_start": 1
+    },
+    {
+      "name": "Full Steering Intervene Repeatedly",
+      "text": "Unsteered\n34 36 38 40\nGeneral Capability (%)\nFigure 1 One token can be enough. Prompting guides generation through the initial context, whereas activation steering often intervenes throughout generation. Can steering produce effects similar to prompting? We establish conditions under which steering can match prompt-induced attention outputs. This connection motivates Prefix Steering, which confines intervention to a short span starting at the final prompt token. Across our evaluations, even",
+      "page_start": 1
+    },
+    {
+      "name": "4 An Attention-Level View of Prompting and Steering 5",
+      "text": "4.1 Attention-Output Matching: Conditions and Error Bounds . . . . . . . . . . . . . . . . . . . . . 5\n4.2 Empirical Evaluation of Attention-Output Matching . . . . . . . . . . . . . . . . . . . . . . . . . 7",
+      "page_start": 2
+    },
+    {
+      "name": "5 Balancing Control and Capability with Prefix Steering 8",
+      "text": "5.1 Effects of Steering Duration and Strength . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8\n5.2 Evaluation Across Models, Tasks, and Steering Methods . . . . . . . . . . . . . . . . . . . . . 10",
+      "page_start": 2
+    }
+  ],
+  "parse_quality": "good",
+  "num_sections": 8
+}

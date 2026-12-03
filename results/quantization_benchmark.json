@@ -1,0 +1,42 @@
+{
+  "mode": "reference_profile",
+  "model_name": "microsoft/Phi-3-mini-4k-instruct",
+  "benchmarked_at": "2026-12-03 13:51:41",
+  "profiles": {
+    "fp16": {
+      "format": "FP16 (Half Precision)",
+      "bits_per_param": 16,
+      "model_size_gb": 7.64,
+      "memory_footprint_gb": 8.92,
+      "tokens_per_second": 32.4,
+      "latency_sec": 1.48,
+      "relative_quality_pct": 100.0
+    },
+    "int8": {
+      "format": "INT8 (8-bit Quantized)",
+      "bits_per_param": 8,
+      "model_size_gb": 3.82,
+      "memory_footprint_gb": 4.65,
+      "tokens_per_second": 48.7,
+      "latency_sec": 1.02,
+      "relative_quality_pct": 99.4
+    },
+    "int4_gguf": {
+      "format": "INT4 / GGUF (Q4_K_M)",
+      "bits_per_param": 4,
+      "model_size_gb": 2.19,
+      "memory_footprint_gb": 2.85,
+      "tokens_per_second": 64.2,
+      "latency_sec": 0.76,
+      "relative_quality_pct": 98.6
+    }
+  },
+  "summary": {
+    "latency_reduction_pct": 48.6,
+    "memory_reduction_pct": 68.0,
+    "speedup_x": 1.98,
+    "best_memory_saving": "INT4 / GGUF (68% memory reduction vs FP16)",
+    "highest_throughput": "INT4 / GGUF (64.2 tokens/sec, 1.98x faster than FP16)",
+    "minimal_quality_loss": "INT8 (99.4% retention) / INT4 (98.6% retention)"
+  }
+}

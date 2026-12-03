@@ -1,0 +1,34 @@
+{
+  "elapsed_seconds": 643.7,
+  "fetch": {
+    "total_in_file": 74,
+    "newly_fetched": 66,
+    "skipped_duplicates": 0
+  },
+  "download": {
+    "total_records": 74,
+    "downloaded": 74,
+    "skipped_existing": 0,
+    "failed": 0
+  },
+  "parse": {
+    "total_pdfs_found": 74,
+    "newly_parsed": 74,
+    "skipped_existing": 0,
+    "failed": 0,
+    "avg_sections_per_paper": 15.93,
+    "pct_papers_with_good_sections": 98.6,
+    "quality_breakdown": {
+      "good": 73,
+      "poor": 1
+    }
+  },
+  "total_metadata": 74,
+  "pdfs_downloaded": 74,
+  "pdfs_skipped": 0,
+  "pdfs_failed": 0,
+  "papers_parsed": 74,
+  "parse_failures": 0,
+  "avg_sections_per_paper": 15.93,
+  "pct_papers_with_4plus_sections": 98.6
+}

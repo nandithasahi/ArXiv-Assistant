@@ -1,0 +1,9 @@
+{
+  "chunker": "naive",
+  "embedder": "minilm",
+  "backend": "faiss",
+  "total_chunks": 2082,
+  "embedding_dimension": 384,
+  "embed_time_seconds": 241.85,
+  "index_dir": "data\\indexes\\naive_minilm"
+}

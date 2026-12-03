@@ -1,0 +1,629 @@
+{
+  "run": "naive_minilm",
+  "metrics": {
+    "hit_rate@1": 0.52,
+    "precision@1": 0.52,
+    "recall@1": 0.52,
+    "ndcg@1": 0.52,
+    "hit_rate@3": 0.8,
+    "precision@3": 0.56,
+    "recall@3": 0.8,
+    "ndcg@3": 0.6914,
+    "hit_rate@5": 0.84,
+    "precision@5": 0.472,
+    "recall@5": 0.84,
+    "ndcg@5": 0.7087,
+    "hit_rate@10": 0.84,
+    "precision@10": 0.236,
+    "recall@10": 0.84,
+    "ndcg@10": 0.7087,
+    "mrr": 0.6613,
+    "faithfulness": 0.745,
+    "faithfulness_method": "ragas",
+    "token_f1": 0.219,
+    "citation_f1": 0.6267,
+    "avg_latency_s": 1.735
+  },
+  "traces": [
+    {
+      "question_id": "peft_q01",
+      "question": "How does LoRA decompose the weight update matrix in Transformer layers?",
+      "retrieved_ids": [
+        "2308.03303",
+        "2606.16454",
+        "2607.11940",
+        "2303.10512",
+        "2406.03136"
+      ],
+      "relevant_ids": [
+        "2106.09685"
+      ],
+      "answer": "Based on the provided context, LoRA models the incremental update (or change) of the pre-trained weight matrix using a low-rank adapter composed of two projection matrices, $A$ and $B$, scaled by a factor $\\frac{\\alpha}{r}$ [2308.03303]. Specifically, the change in the weight matrix $W$ is derived as:\n\n$$\\Delta W = \\frac{\\alpha}{r} AB$$ \n\nwhere $A \\in \\mathbb{R}^{d_{in} \\times r}$ is the projection-down matrix and $B \\in \\mathbb{R}^{r \\times d_{out}}$ is the projection-up matrix, with $r$ being the rank and $\\alpha > 0$ a scaling hyperparameter [2308.03303].",
+      "ground_truth": "LoRA decomposes the weight update matrix delta W into the product of two low-rank matrices B and A (delta W = B * A), where B is d x r and A is r x k with rank r much smaller than min(d, k).",
+      "faithfulness": 0.875,
+      "token_f1": 0.4085,
+      "citation_metrics": {
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      "latency": 1.646
+    },
+    {
+      "question_id": "peft_q02",
+      "question": "What is the 4-bit NormalFloat (NF4) data type in QLoRA?",
+      "retrieved_ids": [
+        "2305.14314",
+        "2305.14314",
+        "2305.14314",
+        "2309.14717",
+        "2305.14314"
+      ],
+      "relevant_ids": [
+        "2305.14314"
+      ],
+      "answer": "The 4-bit NormalFloat (NF4) data type is a 4-bit quantization data type that builds on quantile quantization [2305.14314]. It is an information-theoretically optimal data type for zero-mean normal distributions with arbitrary standard deviations $\\sigma$ in the range $[-1, 1]$ [2305.14314]. It works by transforming all pretrained neural network weights (which typically have a zero-centered normal distribution) to a single fixed distribution by scaling $\\sigma$ to fit exactly into the range $[-1, 1]$ [2305.14314]. NF4 provides superior quantization precision compared to FP4 and helps QLoRA match 16-bit full finetuning and 16-bit LoRA performance [2305.14314].",
+      "ground_truth": "NF4 is an information-theoretically optimal quantile quantization data type for normally distributed weights that yields better empirical results than 4-bit Integers or 4-bit Floats.",
+      "faithfulness": 1.0,
+      "token_f1": 0.2595,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.306
+    },
+    {
+      "question_id": "peft_q03",
+      "question": "How does Double Quantization in QLoRA save GPU memory?",
+      "retrieved_ids": [
+        "2609.33927",
+        "2305.14314",
+        "2305.14314",
+        "2405.16528",
+        "2309.14717"
+      ],
+      "relevant_ids": [
+        "2305.14314"
+      ],
+      "answer": "Double Quantization in QLoRA saves memory by quantizing the quantization constants from the first quantization step into a second level of quantization constants (specifically using 8-bit Floats with a blocksize of 256, after subtracting the mean to center the values around zero) [2305.14314]. This reduces the memory footprint of the quantization constants from 0.5 bits per parameter down to 0.127 bits per parameter (for a blocksize of 64), which is a reduction of 0.373 bits per parameter [2305.14314].",
+      "ground_truth": "Double Quantization quantizes the quantization constants themselves, reducing memory footprint by approximately 0.37 bits per parameter (~3GB for a 65B model).",
+      "faithfulness": 1.0,
+      "token_f1": 0.2642,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.124
+    },
+    {
+      "question_id": "peft_q04",
+      "question": "How does Prefix-Tuning differ from full fine-tuning and adapter tuning?",
+      "retrieved_ids": [
+        "2110.04366",
+        "2305.15212",
+        "2101.00190",
+        "2110.04366",
+        "2305.12086"
+      ],
+      "relevant_ids": [
+        "2101.00190"
+      ],
+      "answer": "Based on the provided context, Prefix-Tuning differs from full fine-tuning and adapter tuning in the following ways:\n\n* **Difference from Full Fine-Tuning:** Prefix-tuning is a parameter-efficient alternative that prepends trainable tokens (or soft prompts) to sequences while keeping the rest of the pre-trained model's parameters frozen, allowing it to tune a tiny fraction of parameters (e.g., 0.01% to 3%) while matching the performance of regular fine-tuning which updates all model parameters [2305.15212, 2305.12086].\n* **Difference from Adapter Tuning:** \n  1. Prefix-tuning uses $x$ (the input of the PLM layer) to compute the modification vector $\\Delta h$, whereas adapters use $h$ (the output of the PLM layer), making prefix-tuning a \"parallel\" computation to the PLM layer while adapters are typically \"sequential\" computation [2110.04366].\n  2. Adapters are more flexible regarding where they are inserted (typically modifying attention or FFN outputs), whereas prefix-tuning only modifies the attention output of each head [2110.04366].\n  3. Prefix-tuning applies to each attention head with multi-head influence and can achieve full-rank updates to each attention head (if $l \\ge d/N_h$), whereas adapters are always single-headed and only provide full-rank updates to the whole attention output if $r \\ge d$ [2110.04366].",
+      "ground_truth": "Prefix-Tuning prepends continuous, task-specific virtual token vectors to the keys and values across Transformer layers while keeping all original language model parameters frozen.",
+      "faithfulness": 1.0,
+      "token_f1": 0.1008,
+      "citation_metrics": {
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      "latency": 1.641
+    },
+    {
+      "question_id": "peft_q05",
+      "question": "What is the key mechanism of Prompt Tuning compared to Prefix-Tuning?",
+      "retrieved_ids": [
+        "2101.00190",
+        "2305.15212",
+        "2101.00190",
+        "2305.12086",
+        "2104.08691"
+      ],
+      "relevant_ids": [
+        "2104.08691"
+      ],
+      "answer": "Based on the provided context, prompt tuning and prefix-tuning both train soft prompts by adding prefix tokens to the input or hidden states [2305.15212]. Additionally, prompt tuning leaves inputs untouched [2104.08691], whereas P-tuning requires the addition of \"anchor\" tokens in the input [2104.08691]. \n\nHowever, a direct comparison describing the specific distinct key mechanism of Prompt Tuning *versus* Prefix-Tuning is not found in context.",
+      "ground_truth": "Prompt Tuning prepends trainable prompt tokens only to the input embedding sequence rather than injecting prefixes into all intermediate Transformer attention layers.",
+      "faithfulness": 0.75,
+      "token_f1": 0.1538,
+      "citation_metrics": {
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "citation_f1": 0.6667
+      },
+      "latency": 1.532
+    },
+    {
+      "question_id": "peft_q06",
+      "question": "How does AdaLoRA adaptively allocate parameter ranks across layers?",
+      "retrieved_ids": [
+        "2610.17730",
+        "2303.10512",
+        "2303.10512",
+        "2610.17730",
+        "2303.10512"
+      ],
+      "relevant_ids": [
+        "2303.10512"
+      ],
+      "answer": "AdaLoRA adaptively allocates the parameter budget by dynamically adjusting the rank of incremental matrices during training based on a new importance scoring metric [2303.10512]. Specifically, critical incremental matrices are assigned higher ranks to capture more fine-grained and task-specific information, while less important ones are pruned to lower ranks to prevent overfitting and save computational budget [2303.10512]. To avoid the prohibitive expense of iteratively computing SVD for high-dimensional weight matrices, AdaLoRA parameterizes the incremental updates as $\\Delta = P \\Lambda Q$ (where $\\Lambda$ contains singular values and $P$ and $Q$ represent singular vectors) and manipulates the singular values based on this importance metric [2303.10512]. Furthermore, empirical findings show that AdaLoRA prefers to allocate more budget to feed-forward networks (FFNs) and top layers [2303.10512].",
+      "ground_truth": "AdaLoRA parameterizes the incremental update via singular value decomposition (P * Lambda * Q) and dynamically prunes unimportant singular values according to importance metrics.",
+      "faithfulness": 1.0,
+      "token_f1": 0.1854,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.331
+    },
+    {
+      "question_id": "peft_q07",
+      "question": "How does QA-LoRA balance quantization and low-rank adaptation?",
+      "retrieved_ids": [
+        "2309.14717",
+        "2309.14717",
+        "2309.14717",
+        "2607.11940",
+        "2308.03303"
+      ],
+      "relevant_ids": [
+        "2309.14717"
+      ],
+      "answer": "QA-LoRA balances quantization and low-rank adaptation by introducing group-wise operators that increase the degree of freedom for low-bit quantization (by quantizing each group individually) while decreasing the degree of freedom for LoRA (by having each group share the adaptation parameters) [2309.14717]. Specifically, it increases the number of quantization parameters (scaling and zero factors) from $D_{out}$ to $L \\times D_{out}$, and simultaneously decreases the number of adaptation parameters from $D_{in}D_{int} + D_{int}D_{out}$ to $L D_{int} + D_{int}D_{out}$ [2309.14717].",
+      "ground_truth": "QA-LoRA introduces group-wise quantization-aware low-rank adaptation to ensure adapter weights can be seamlessly integrated into quantized base models without post-training accuracy drop.",
+      "faithfulness": 1.0,
+      "token_f1": 0.15,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.33
+    },
+    {
+      "question_id": "peft_q08",
+      "question": "How does LongLoRA extend context windows efficiently?",
+      "retrieved_ids": [
+        "2309.12307",
+        "2309.12307",
+        "2309.12307",
+        "2309.12307",
+        "2309.12307"
+      ],
+      "relevant_ids": [
+        "2309.12307"
+      ],
+      "answer": "LongLoRA extends context windows efficiently by introducing shifted sparse attention ($\\text{S}^2\\text{-Attn}$) as an efficient substitute for standard self-attention during training [2309.12307]. Specifically, it splits the context length into several groups and conducts attention in each group individually, while shifting the tokens by half the group size in half of the attention heads to ensure information flow between neighboring groups [2309.12307]. Additionally, it combines this with trainable embedding and normalization layers to bridge the gap between LoRA and full fine-tuning [2309.12307].",
+      "ground_truth": "LongLoRA uses Shifted Short Attention (S2-Attn) during fine-tuning with LoRA to enable long-context adaptation without modifying standard attention at inference.",
+      "faithfulness": 1.0,
+      "token_f1": 0.2321,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.228
+    },
+    {
+      "question_id": "peft_q09",
+      "question": "What parameter does LoRA-FA freeze compared to standard LoRA?",
+      "retrieved_ids": [
+        "2308.03303",
+        "2407.18242",
+        "2607.11940",
+        "2607.11940",
+        "2607.11940"
+      ],
+      "relevant_ids": [
+        "2308.03303"
+      ],
+      "answer": "LoRA-FA freezes matrix A during fine-tuning [2308.03303, 2607.11940].",
+      "ground_truth": "LoRA-FA freezes the projection-down matrix A after random initialization and only trains the projection-up matrix B, further reducing gradient memory and activation caching.",
+      "faithfulness": 1.0,
+      "token_f1": 0.2632,
+      "citation_metrics": {
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      "latency": 1.125
+    },
+    {
+      "question_id": "peft_q10",
+      "question": "What is Paged Optimizers feature introduced in QLoRA?",
+      "retrieved_ids": [
+        "2311.12023",
+        "2611.22334",
+        "2402.10462",
+        "2402.10462",
+        "2402.10462"
+      ],
+      "relevant_ids": [
+        "2305.14314"
+      ],
+      "answer": "not found in context",
+      "ground_truth": "Paged Optimizers utilize NVIDIA unified memory to execute page-to-page transfers between CPU and GPU RAM, preventing GPU out-of-memory errors during optimizer state spikes.",
+      "faithfulness": 0.0,
+      "token_f1": 0.0,
+      "citation_metrics": {
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      "latency": 0.717
+    },
+    {
+      "question_id": "peft_q11",
+      "question": "How does LoRA-Pro narrow the performance gap between LoRA and full fine-tuning?",
+      "retrieved_ids": [
+        "2308.03303",
+        "2407.18242",
+        "2409.01035",
+        "2308.03303",
+        "2409.01035"
+      ],
+      "relevant_ids": [
+        "2407.18242"
+      ],
+      "answer": "LoRA-Pro narrows the performance gap by enhancing the low-rank gradient in LoRA through approximating it with the full gradient [2308.03303].",
+      "ground_truth": "LoRA-Pro adjusts the gradients of the two low-rank matrices so the resulting low-rank gradient better approximates the full fine-tuning gradient during optimization.",
+      "faithfulness": 1.0,
+      "token_f1": 0.4082,
+      "citation_metrics": {
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      "latency": 0.922
+    },
+    {
+      "question_id": "peft_q12",
+      "question": "How does QDyLoRA enable dynamic LoRA rank selection on quantized LLMs?",
+      "retrieved_ids": [
+        "2402.10462",
+        "2309.14717",
+        "2611.22334",
+        "2611.22334",
+        "2309.14717"
+      ],
+      "relevant_ids": [
+        "2402.10462"
+      ],
+      "answer": "not found in context",
+      "ground_truth": "QDyLoRA combines 4-bit quantization with Dynamic LoRA to fine-tune an LLM across a set of pre-defined ranks in a single training run without retraining for lower ranks.",
+      "faithfulness": 0.0,
+      "token_f1": 0.0588,
+      "citation_metrics": {
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      "latency": 0.92
+    },
+    {
+      "question_id": "peft_q13",
+      "question": "How does LQ-LoRA decompose pretrained matrices for sub-3-bit fine-tuning?",
+      "retrieved_ids": [
+        "2607.11940",
+        "2311.12023",
+        "2407.18242",
+        "2606.16454",
+        "2311.12023"
+      ],
+      "relevant_ids": [
+        "2311.12023"
+      ],
+      "answer": "LQ-LoRA factorizes pretrained matrices into low-rank and quantized components [2311.12023].",
+      "ground_truth": "LQ-LoRA iteratively decomposes each pretrained matrix into a fixed quantized component and a trainable high-precision low-rank component, using integer linear programming to configure bit-widths under a memory budget.",
+      "faithfulness": 0.0,
+      "token_f1": 0.3556,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 0.848
+    },
+    {
+      "question_id": "peft_q14",
+      "question": "How does LoQT train quantized models without model sharding or offloading?",
+      "retrieved_ids": [
+        "2405.16528",
+        "2405.16528",
+        "2309.14717",
+        "2311.12023",
+        "2309.14717"
+      ],
+      "relevant_ids": [
+        "2405.16528"
+      ],
+      "answer": "LoQT trains quantized models without model sharding or offloading by using gradient-based tensor factorization to initialize low-rank trainable weight matrices that are periodically merged into quantized full-rank weight matrices [2405.16528]. Specifically, it initializes two low-rank factors ($P$ and $B$) for each weight matrix $W$, where only $B$ is actively optimized, and the product $PB$ is periodically merged into $W$ with exponentially increasing gaps [2405.16528]. Because $W$ and $P$ do not receive gradient updates, they can be kept quantized, and the large accumulated updates make it possible to update a quantized model [2405.16528]. Additionally, it can make use of per-layer gradient updates to train models up to 13B parameters on a 24GB GPU without model parallelization [2405.16528].",
+      "ground_truth": "LoQT uses gradient-based tensor factorization to initialize trainable low-rank weight matrices that are periodically merged into quantized full-rank weight matrices.",
+      "faithfulness": 1.0,
+      "token_f1": 0.2973,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.327
+    },
+    {
+      "question_id": "peft_q15",
+      "question": "How does LLaMA-Adapter preserve pretrained knowledge while injecting instructional prompts?",
+      "retrieved_ids": [
+        "2303.16199",
+        "2303.16199",
+        "2605.28222",
+        "2303.16199",
+        "2303.16199"
+      ],
+      "relevant_ids": [
+        "2303.16199"
+      ],
+      "answer": "LLaMA-Adapter preserves pretrained knowledge and injects instructional prompts by freezing the entire LLaMA model and employing a zero-initialized attention mechanism with a learnable gating factor [2303.16199]. Specifically, learnable adaption prompts are appended as prefixes to word tokens in the higher transformer layers, and a gating mechanism initialized by zeros controls the feature interaction between the prompt and word tokens during attention calculation [2303.16199]. This strategy preserves the original knowledge in LLaMA while progressively injecting new instructional signals, leading to a more stable learning process [2303.16199].",
+      "ground_truth": "LLaMA-Adapter prepends learnable adaptation prompts at higher Transformer layers and uses a zero-initialized attention mechanism with zero gating to gradually inject instructional cues.",
+      "faithfulness": 1.0,
+      "token_f1": 0.2957,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.177
+    },
+    {
+      "question_id": "peft_q16",
+      "question": "How does the Unified View of PEFT framework connect adapters, prefix-tuning, and LoRA?",
+      "retrieved_ids": [
+        "2407.05417",
+        "2110.04366",
+        "2409.01035",
+        "2501.16372",
+        "2606.03723"
+      ],
+      "relevant_ids": [
+        "2110.04366"
+      ],
+      "answer": "Based on the provided context, the unified view of PEFT connects these methods by casting them as learning a modification vector $\\Delta h$ that is applied to various hidden representations, where $h$ denotes the hidden representation directly modified and $x$ denotes the direct input to the pre-trained language model (PLM) sub-module that computes $h$ [2110.04366]. Specifically, prefix tuning and adapters are connected through this framework, with prefix tuning utilizing the input $x$ of the PLM layer to compute $\\Delta h$ in a parallel computation, whereas adapters typically use the output $h$ of the PLM layer in a sequential computation [2110.04366]. Furthermore, both prefix-tuning (via prefix vectors $l$) and adapters (via bottleneck dimension $r$) share the concept of a rank limitation that restricts the modification vector $\\Delta h$ to be a linear combination of basis vectors [2110.04366].",
+      "ground_truth": "It reframes PEFT methods as modifications to specific hidden states in pretrained models along unified design dimensions such as modification function and insertion position.",
+      "faithfulness": 1.0,
+      "token_f1": 0.1084,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.327
+    },
+    {
+      "question_id": "peft_q17",
+      "question": "How does Proxy-Tuning customize large or black-box language models without updating their weights?",
+      "retrieved_ids": [
+        "2401.08565",
+        "2401.08565",
+        "2401.08565",
+        "2401.08565",
+        "2401.08565"
+      ],
+      "relevant_ids": [
+        "2401.08565"
+      ],
+      "answer": "Proxy-tuning customizes large or black-box language models at decoding time by operating on top of the base model's predictions over the output vocabulary, without accessing or updating its parameters [2401.08565]. It tunes a smaller pretrained language model ($M^-$) directly to obtain a tuned expert model ($M^+$), and then applies the difference between the predictions of the small tuned and untuned models as a logit offset to shift the original predictions of the larger untuned base model ($M$) in the direction of tuning [2401.08565]. Specifically, the expert $M^+$ acts additively and the anti-expert $M^-$ acts negatively in combination with the base model to guide generations at each time step [2401.08565].",
+      "ground_truth": "Proxy-tuning tunes a smaller proxy LM and adds the logit difference between the tuned and untuned proxy models to shift the larger untuned LM's output distribution at decoding time.",
+      "faithfulness": 1.0,
+      "token_f1": 0.3401,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 15.899
+    },
+    {
+      "question_id": "peft_q18",
+      "question": "How does Adaptive Prefix Tuning (APT) improve over standard fixed prefix-tuning?",
+      "retrieved_ids": [
+        "2101.00190",
+        "2203.10378",
+        "2305.12086",
+        "2306.15430",
+        "2106.09685"
+      ],
+      "relevant_ids": [
+        "2305.15212"
+      ],
+      "answer": "not found in context",
+      "ground_truth": "APT uses a gating mechanism to adaptively adjust continuous prefix vectors at both the fine-grained token level and coarse-grained Transformer layer level.",
+      "faithfulness": 0.0,
+      "token_f1": 0.0,
+      "citation_metrics": {
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      "latency": 0.923
+    },
+    {
+      "question_id": "peft_q19",
+      "question": "How does Residual Prompt Tuning stabilize and shorten soft prompts?",
+      "retrieved_ids": [
+        "2104.08691",
+        "2407.05417",
+        "2409.01035",
+        "2402.02382",
+        "2205.12548"
+      ],
+      "relevant_ids": [
+        "2305.03937"
+      ],
+      "answer": "not found in context",
+      "ground_truth": "Residual Prompt Tuning reparameterizes soft prompt embeddings using a shallow neural network with a residual skip connection, improving stability and reducing prompt length.",
+      "faithfulness": 0.0,
+      "token_f1": 0.0,
+      "citation_metrics": {
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      "latency": 0.919
+    },
+    {
+      "question_id": "peft_q20",
+      "question": "How does CARE-LoRA reduce activation memory during LoRA backpropagation?",
+      "retrieved_ids": [
+        "2607.11940",
+        "2607.11940",
+        "2607.11940",
+        "2607.11940",
+        "2308.03303"
+      ],
+      "relevant_ids": [
+        "2607.11940"
+      ],
+      "answer": "CARE-LoRA reduces activation memory by storing a natural compressed activation $Z = XA \\in \\mathbb{R}^{N \\times r}$ together with a lightweight data-aware reconstruction matrix $M \\in \\mathbb{R}^{r \\times m}$ (where $r \\ll \\min\\{m, N\\}$) and discarding the full activation $X$ [2607.11940].",
+      "ground_truth": "CARE-LoRA replaces the stored full input activations with the low-rank compressed activations from the LoRA branch and uses a lightweight reconstruction matrix during backpropagation.",
+      "faithfulness": 1.0,
+      "token_f1": 0.2973,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.024
+    },
+    {
+      "question_id": "peft_q21",
+      "question": "How does Compress-then-Merge (CtM) combine multiple rank-r LoRA adapters?",
+      "retrieved_ids": [
+        "2606.03723",
+        "2606.03723",
+        "2606.03723",
+        "2606.03723",
+        "2606.03723"
+      ],
+      "relevant_ids": [
+        "2606.03723"
+      ],
+      "answer": "Compress-then-Merge (CtM) combines multiple LoRA adapters by first computing shared $r$-dimensional left and right subspaces using only the LoRA weights to capture cross-adapter common structure, projecting each adapter into these shared subspaces to obtain $r \\times r$ coordinates, and then applying standard merging rules in this reduced space [2606.03723].",
+      "ground_truth": "CtM computes shared r-dimensional subspaces from the LoRA weights first, projects each adapter into the shared subspaces to get r x r coordinates, and merges them in the reduced space.",
+      "faithfulness": 1.0,
+      "token_f1": 0.5176,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 0.818
+    },
+    {
+      "question_id": "peft_q22",
+      "question": "How does BQ-LoRA reduce adapter storage compared to QLoRA's FP16 adapters?",
+      "retrieved_ids": [
+        "2611.22334",
+        "2611.22334",
+        "2611.22334",
+        "2611.22334",
+        "2605.28222"
+      ],
+      "relevant_ids": [
+        "2611.22334"
+      ],
+      "answer": "BQ-LoRA reduces adapter storage by storing packed binary matrices ($r(d_{\\text{in}} + d_{\\text{out}}) / 8$ bytes) along with $O(1)$ bytes for a scalar $s$ (and optionally $\\tau$), whereas QLoRA stores its adapters as FP16 matrices ($2r(d_{\\text{in}} + d_{\\text{out}})$ bytes) [2611.22334]. This provides a theoretical compression of $16\\times$, with measured savings in practice reaching $13-16\\times$ due to per-layer scalars and serialization overhead [2611.22334].",
+      "ground_truth": "BQ-LoRA replaces FP16 adapter weights with binary 1-bit parameters paired with a learned per-layer scale and a Scaled Straight-Through Estimator, reducing adapter storage by 13-16x.",
+      "faithfulness": 1.0,
+      "token_f1": 0.3019,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.125
+    },
+    {
+      "question_id": "peft_q23",
+      "question": "How does RLPrompt optimize discrete text prompts without gradient access to the base LM?",
+      "retrieved_ids": [
+        "2205.12548",
+        "2205.12548",
+        "2205.12548",
+        "2205.12548",
+        "2205.12548"
+      ],
+      "relevant_ids": [
+        "2205.12548"
+      ],
+      "answer": "RLPrompt formulates discrete text prompt optimization as a reinforcement learning problem where an agent selects prompt tokens one by one using a policy network (parameterized by a task-specific MLP module) [2205.12548]. The agent generates the prompt tokens and receives a task reward based on the output of the frozen large language model, allowing it to explore the prompt space guided by reward signals rather than requiring gradient access to the base LM [2205.12548].",
+      "ground_truth": "RLPrompt trains a parameter-efficient policy network using reinforcement learning with reward stabilization to generate high-performing discrete prompts.",
+      "faithfulness": 1.0,
+      "token_f1": 0.2105,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 1.26
+    },
+    {
+      "question_id": "peft_q24",
+      "question": "How does Prefix-Propagation handle long sequences compared to standard Prefix-Tuning?",
+      "retrieved_ids": [
+        "2101.00190",
+        "2305.12086",
+        "2506.13674",
+        "2508.04047",
+        "2305.12086"
+      ],
+      "relevant_ids": [
+        "2305.12086"
+      ],
+      "answer": "Prefix-propagation propagates the hidden states corresponding to prefixes through the attention computation, allowing the prefix hidden states to dynamically change as the input propagates through each layer [2305.12086]. In contrast, in standard prefix-tuning, prefixes in subsequent layers do not depend on hidden states from past layers and are simply overwritten [2305.12086]. Furthermore, prefix-propagation consistently improves performance over prefix-tuning on different long document datasets while using 50% fewer parameters [2305.12086].",
+      "ground_truth": "Prefix-Propagation conditions prefixes on previous hidden states rather than keeping static prefixes, improving long-sequence modeling while using 50% fewer parameters.",
+      "faithfulness": 1.0,
+      "token_f1": 0.2653,
+      "citation_metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      "latency": 0.98
+    },
+    {
+      "question_id": "peft_q25",
+      "question": "Which attention projection modules dominate the quality-latency Pareto front in LoRA RAG adaptation?",
+      "retrieved_ids": [
+        "2605.28222",
+        "2605.28222",
+        "2605.28222",
+        "2506.20629",
+        "2305.14314"
+      ],
+      "relevant_ids": [
+        "2605.28222"
+      ],
+      "answer": "not found in context",
+      "ground_truth": "Pareto analysis shows that LoRA adapters applied only to the query (q) and value (v) attention projections consistently dominate the quality-latency-resource Pareto front.",
+      "faithfulness": 0.0,
+      "token_f1": 0.0,
+      "citation_metrics": {
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      "latency": 0.924
+    }
+  ]
+}

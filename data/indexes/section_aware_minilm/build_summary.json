@@ -1,0 +1,9 @@
+{
+  "chunker": "section_aware",
+  "embedder": "minilm",
+  "backend": "faiss",
+  "total_chunks": 2788,
+  "embedding_dimension": 384,
+  "embed_time_seconds": 754.57,
+  "index_dir": "data\\indexes\\section_aware_minilm"
+}

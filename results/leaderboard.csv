@@ -1,0 +1,4 @@
+config,precision@5,recall@5,hit_rate@5,mrr,ndcg@5,faithfulness,citation_f1,avg_latency_s
+naive_minilm,0.472,0.84,0.84,0.6613,0.7087,0.745,0.6267,1.735
+section_hybrid,0.8,1.0,1.0,0.888,0.9164,0.95,0.88,2.119
+section_hybrid_rerank,0.88,0.96,0.96,0.94,0.9452,0.96,0.9067,5.733
